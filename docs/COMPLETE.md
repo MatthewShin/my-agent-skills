@@ -1,5 +1,9 @@
 # 완료 작업
 
+## 2026-12-21 마인드맵 실행 흐름 보강
+
+- 전체 펼침과 우측 상세 패널을 기본으로 정하고 프로젝트 파일, 함수, 메서드와 연결 관계를 추적하는 지침을 추가했다.
+
 ## 2026-10-07 마인드맵·프로젝트 구조 Skill 이름 정리
 
 - `create-mindmap`, `project-structure-html`의 디렉터리명과 frontmatter 이름을 각각 `tomato-create-mindmap`, `tomato-project-structure-html`로 변경했다.
