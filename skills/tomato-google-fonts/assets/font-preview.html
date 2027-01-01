@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활자 견본실 · Google Fonts</title>
+<style>
+body{max-width:1060px;margin:auto;padding:4vw;background:#f6f4ed;color:#242e28;font:16px/1.6 system-ui}
+small{letter-spacing:.14em;color:#86502e}
+h1{margin:0 0 1em;font-size:clamp(32px,6vw,66px);letter-spacing:-.06em}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:16px 0}
+article{background:white;border-top:4px solid #22624b;padding:18px;min-width:0}
+input,button,select,textarea{box-sizing:border-box;font:inherit;padding:8px;border:1px solid #bbb;background:white;border-radius:5px;max-width:100%}
+button{cursor:pointer;background:#205740;color:white}
+textarea,#sample{width:100%;margin:10px 0}
+h2{overflow-wrap:anywhere;line-height:1.25;min-height:2.5em}
+output{display:block;color:#81502c}
+</style>
+<small>TYPE STUDY　/　60 FAMILIES</small>
+<h1>활자 견본실</h1>
+<label>디자인 <select id="mood"><option value="">직접 선택</option></select></label>
+<label>검색 <input id="query" type="search" placeholder="폰트 이름 또는 용도"></label>
+<label>분류 <select id="category"><option value="">전체</option></select></label>
+<label>제목 크기 <input id="size" type="range" min="20" max="84" value="42"></label>
+<input id="sample" aria-label="견본 문구" value="Seoul 서울의 아침 07:30">
+<div>폰트를 선택하면 Google Fonts에 연결합니다. 입력한 문구는 전송하지 않습니다.</div>
+<section></section>
+<template>
+<article>
+<small></small>
+<div><select aria-label="폰트"></select> <select aria-label="굵기"></select></div>
+<output></output>
+<h2></h2>
+<p>Design Notes 01 · 도시의 빛과 그림자를 기록합니다. 오늘의 관찰을 내일의 디자인으로.</p>
+<textarea readonly rows="4" aria-label="CSS"></textarea>
+<button>CSS 복사</button>
+</article>
+</template>
+<script>
+const fonts = [{"n": "Noto Sans KR", "t": "중립적 서비스 본문", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "고딕", "s": "sans-serif", "axis": "wght 100–900", "it": "없음"},
+{"n": "Gothic A1", "t": "가는 획부터 강한 대시보드 제목", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "고딕", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "IBM Plex Sans KR", "t": "정밀한 기술 문서", "w": [100, 200, 300, 400, 500, 600, 700], "c": "고딕", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Nanum Gothic", "t": "익숙한 공공 안내", "w": [400, 700, 800], "c": "고딕", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Gowun Dodum", "t": "부드러운 생활 정보", "w": [400], "c": "고딕", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Asta Sans", "t": "단정한 현대적 메뉴", "w": [300, 400, 500, 600, 700, 800], "c": "고딕", "s": "sans-serif", "axis": "wght 300–800", "it": "없음"},
+{"n": "Sunflower", "t": "둥근 교육 소제목", "w": [300, 500, 700], "c": "고딕", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Noto Serif KR", "t": "균형 잡힌 장문 기사", "w": [200, 300, 400, 500, 600, 700, 800, 900], "c": "명조", "s": "serif", "axis": "wght 200–900", "it": "없음"},
+{"n": "Gowun Batang", "t": "여백 있는 문학 인용", "w": [400, 700], "c": "명조", "s": "serif", "axis": "고정", "it": "없음"},
+{"n": "Nanum Myeongjo", "t": "전통적 문화 기사", "w": [400, 700, 800], "c": "명조", "s": "serif", "axis": "고정", "it": "없음"},
+{"n": "Hahmlet", "t": "각진 독립 출판 제목", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "명조", "s": "serif", "axis": "wght 100–900", "it": "없음"},
+{"n": "Black Han Sans", "t": "묵직한 캠페인", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Jua", "t": "둥근 키즈 배너", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Gaegu", "t": "장난스러운 메모", "w": [300, 400, 700], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Do Hyeon", "t": "복고풍 포스터", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Gugi", "t": "기하학적 게임 로고", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Bagel Fat One", "t": "풍선 같은 행사 제목", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Nanum Pen Script", "t": "빠른 서명", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Dongle", "t": "작고 둥근 대화 문구", "w": [300, 400, 700], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Gamja Flower", "t": "소박한 일기", "w": [400], "c": "개성체", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Inter", "t": "조밀한 관리 화면", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "opsz 14–32,wght 100–900", "it": "가능"},
+{"n": "Manrope", "t": "깔끔한 제품 소개", "w": [200, 300, 400, 500, 600, 700, 800], "c": "산세리프", "s": "sans-serif", "axis": "wght 200–800", "it": "없음"},
+{"n": "DM Sans", "t": "유연한 앱 메뉴", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], "c": "산세리프", "s": "sans-serif", "axis": "opsz 9–40,wght 100–1000", "it": "가능"},
+{"n": "Outfit", "t": "기하학적 브랜드 제목", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "wght 100–900", "it": "없음"},
+{"n": "Space Grotesk", "t": "각진 기술 헤드라인", "w": [300, 400, 500, 600, 700], "c": "산세리프", "s": "sans-serif", "axis": "wght 300–700", "it": "없음"},
+{"n": "Nunito", "t": "포근한 커뮤니티", "w": [200, 300, 400, 500, 600, 700, 800, 900, 1000], "c": "산세리프", "s": "sans-serif", "axis": "wght 200–1000", "it": "가능"},
+{"n": "Fredoka", "t": "통통한 놀이 제목", "w": [300, 400, 500, 600, 700], "c": "산세리프", "s": "sans-serif", "axis": "wdth 75–125,wght 300–700", "it": "없음"},
+{"n": "Roboto", "t": "익숙한 모바일 본문", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "wdth 75–100,wght 100–900", "it": "가능"},
+{"n": "Montserrat", "t": "넓은 도시적 간판", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "wght 100–900", "it": "가능"},
+{"n": "Poppins", "t": "원형 중심 쇼핑 배너", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "고정", "it": "가능"},
+{"n": "Work Sans", "t": "간결한 업무 양식", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "wght 100–900", "it": "가능"},
+{"n": "Lato", "t": "따뜻한 서비스 본문", "w": [100, 300, 400, 700, 900], "c": "산세리프", "s": "sans-serif", "axis": "고정", "it": "가능"},
+{"n": "Plus Jakarta Sans", "t": "매끈한 스타트업 소개", "w": [200, 300, 400, 500, 600, 700, 800], "c": "산세리프", "s": "sans-serif", "axis": "wght 200–800", "it": "가능"},
+{"n": "Source Sans 3", "t": "명료한 도움말", "w": [200, 300, 400, 500, 600, 700, 800, 900], "c": "산세리프", "s": "sans-serif", "axis": "wght 200–900", "it": "가능"},
+{"n": "Playfair Display", "t": "강한 대비의 잡지 표지", "w": [400, 500, 600, 700, 800, 900], "c": "세리프", "s": "serif", "axis": "wght 400–900", "it": "가능"},
+{"n": "Lora", "t": "필기감 있는 에세이", "w": [400, 500, 600, 700], "c": "세리프", "s": "serif", "axis": "wght 400–700", "it": "가능"},
+{"n": "Bodoni Moda", "t": "선명한 명암의 패션 로고", "w": [400, 500, 600, 700, 800, 900], "c": "세리프", "s": "serif", "axis": "opsz 6–96,wght 400–900", "it": "가능"},
+{"n": "Cormorant Garamond", "t": "섬세한 향수 타이틀", "w": [300, 400, 500, 600, 700], "c": "세리프", "s": "serif", "axis": "wght 300–700", "it": "가능"},
+{"n": "Libre Baskerville", "t": "고전적 서평", "w": [400, 500, 600, 700], "c": "세리프", "s": "serif", "axis": "wght 400–700", "it": "가능"},
+{"n": "Fraunces", "t": "곡선이 강한 식품 브랜드", "w": [100, 200, 300, 400, 500, 600, 700, 800, 900], "c": "세리프", "s": "serif", "axis": "SOFT 0–100,WONK 0–1,opsz 9–144,wght 100–900", "it": "가능"},
+{"n": "Merriweather", "t": "단단한 뉴스 본문", "w": [300, 400, 500, 600, 700, 800, 900], "c": "세리프", "s": "serif", "axis": "opsz 18–144,wdth 87–112,wght 300–900", "it": "가능"},
+{"n": "Source Serif 4", "t": "차분한 연구 보고서", "w": [200, 300, 400, 500, 600, 700, 800, 900], "c": "세리프", "s": "serif", "axis": "opsz 8–60,wght 200–900", "it": "가능"},
+{"n": "Bebas Neue", "t": "좁고 긴 스포츠 제목", "w": [400], "c": "디스플레이", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Anton", "t": "압축된 행사 구호", "w": [400], "c": "디스플레이", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Syne", "t": "실험적 전시 제목", "w": [400, 500, 600, 700, 800], "c": "디스플레이", "s": "sans-serif", "axis": "wght 400–800", "it": "없음"},
+{"n": "Orbitron", "t": "미래적인 계기판", "w": [400, 500, 600, 700, 800, 900], "c": "디스플레이", "s": "sans-serif", "axis": "wght 400–900", "it": "없음"},
+{"n": "Oswald", "t": "세로로 긴 순위표", "w": [200, 300, 400, 500, 600, 700], "c": "디스플레이", "s": "sans-serif", "axis": "wght 200–700", "it": "없음"},
+{"n": "Archivo Black", "t": "육중한 할인 배너", "w": [400], "c": "디스플레이", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Abril Fatface", "t": "장식적인 매거진 표제", "w": [400], "c": "디스플레이", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "Bungee", "t": "입체적인 오락실 간판", "w": [400], "c": "디스플레이", "s": "sans-serif", "axis": "고정", "it": "없음"},
+{"n": "JetBrains Mono", "t": "또렷한 코드", "w": [100, 200, 300, 400, 500, 600, 700, 800], "c": "고정폭", "s": "monospace", "axis": "wght 100–800", "it": "가능"},
+{"n": "Space Mono", "t": "복고풍 수치", "w": [400, 700], "c": "고정폭", "s": "monospace", "axis": "고정", "it": "가능"},
+{"n": "IBM Plex Mono", "t": "정돈된 로그", "w": [100, 200, 300, 400, 500, 600, 700], "c": "고정폭", "s": "monospace", "axis": "고정", "it": "가능"},
+{"n": "Fira Code", "t": "합자 중심 코드", "w": [300, 400, 500, 600, 700], "c": "고정폭", "s": "monospace", "axis": "wght 300–700", "it": "없음"},
+{"n": "Inconsolata", "t": "가벼운 터미널", "w": [200, 300, 400, 500, 600, 700, 800, 900], "c": "고정폭", "s": "monospace", "axis": "wdth 50–200,wght 200–900", "it": "없음"},
+{"n": "Caveat", "t": "자유로운 주석", "w": [400, 500, 600, 700], "c": "손글씨", "s": "cursive", "axis": "wght 400–700", "it": "없음"},
+{"n": "Pacifico", "t": "유려한 카페 로고", "w": [400], "c": "손글씨", "s": "cursive", "axis": "고정", "it": "없음"},
+{"n": "Dancing Script", "t": "경쾌한 초대장", "w": [400, 500, 600, 700], "c": "손글씨", "s": "cursive", "axis": "wght 400–700", "it": "없음"},
+{"n": "Kalam", "t": "펜 느낌의 노트", "w": [300, 400, 700], "c": "손글씨", "s": "cursive", "axis": "고정", "it": "없음"},
+{"n": "Sacramento", "t": "가는 서명", "w": [400], "c": "손글씨", "s": "cursive", "axis": "고정", "it": "없음"}]
+const presets = {"미니멀": [[21, 0], [30, 5], [22, 4]], "SaaS": [[22, 2], [32, 0], [23, 5]], "럭셔리": [[36, 7], [37, 8], [46, 10]], "에디토리얼": [[34, 8], [41, 9], [39, 10]], "감성": [[35, 4], [55, 17], [57, 13]], "친근함": [[25, 4], [26, 12], [56, 18]], "테크": [[24, 2], [23, 5], [44, 15]], "개발자": [[50, 2], [52, 1], [53, 0]], "브루탈리즘": [[47, 11], [43, 14], [44, 16]], "레트로": [[51, 14], [49, 15], [42, 11]], "미래지향": [[24, 5], [45, 15], [54, 2]], "패션": [[37, 7], [36, 8], [48, 10]], "키즈": [[25, 6], [26, 12], [58, 19]], "자연": [[38, 8], [35, 4], [39, 9]], "예술": [[40, 10], [44, 13], [59, 17]]}
+const $ = id => document.getElementById(id)
+for(const m of Object.keys(presets)) $('mood').add(new Option(m,m))
+for(const c of new Set(fonts.map(f=>f.c))) $('category').add(new Option(c,c))
+const loaded = new Map()
+function loadFont(f,w){
+  const key = f.n+':wght@'+w
+  if(!loaded.has(key)){
+    const link = document.createElement('link')
+    link.rel='stylesheet'
+    link.href='https://fonts.googleapis.com/css2?family='+key.replaceAll(' ','+')+'&display=swap'
+    loaded.set(key,new Promise((resolve,reject)=>{
+      link.onerror=reject
+      link.onload=()=>document.fonts.load(w+' 24px "'+f.n+'"',fonts.indexOf(f)<20?'서울':'Seoul')
+        .then(list=>list.length?resolve():reject(),reject)
+      document.head.append(link)
+    }).catch(err=>{loaded.delete(key);throw err}))
+  }
+  return loaded.get(key)
+}
+const cards = ['안정','개성','실험'].map((label,i)=>{
+  const card=document.querySelector('template').content.firstElementChild.cloneNode(true)
+  document.querySelector('section').append(card)
+  const [family,weight]=card.querySelectorAll('select')
+  const title=card.querySelector('h2'), body=card.querySelector('p'), css=card.querySelector('textarea')
+  const status=card.querySelector('output'), button=card.querySelector('button')
+  let pair=[],version=0
+  function draw(){
+    const current=++version
+    const [f,k]=pair
+    const w=Number(weight.value)
+    status.textContent=''
+    button.textContent='CSS 복사'
+    title.style.fontFamily=body.style.fontFamily='system-ui'
+    title.style.fontWeight=w||400
+    css.value=''
+    if(!f)return
+    const kw=k && k.w.reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a)
+    const stack='"'+f.n+'", '+(k?'"'+k.n+'", ':'')+(k||f).s
+    title.style.fontFamily=stack
+    title.style.fontSynthesis='none'
+    const reading=k && k.w.includes(400) && fonts.indexOf(k)<11?'"'+k.n+'", '+k.s:'system-ui'
+    body.style.fontFamily=reading
+    css.value='font-family: '+stack+';\nfont-weight: '+w+';\nfont-synthesis: none;'
+    status.textContent='불러오는 중…'
+    const jobs=[loadFont(f,w)]
+    if(k)jobs.push(loadFont(k,kw))
+    if(reading!=='system-ui')jobs.push(loadFont(k,400))
+    Promise.all(jobs).then(()=>{
+      if(current===version)status.textContent=f.t+(k?' · '+k.n+' '+kw:'')
+    },()=>{if(current===version)status.textContent='로드 실패 · 대체 글꼴 포함'})
+  }
+  function select(){
+    pair=family.value?family.value.split(',').map(j=>fonts[j]):[]
+    weight.replaceChildren()
+    for(const w of pair[0]?.w||[])weight.add(new Option(w,w,false,w===400))
+    draw()
+  }
+  family.onchange=select
+  weight.onchange=draw
+  button.onclick=async()=>{
+    if(!css.value)return
+    try{await navigator.clipboard.writeText(css.value);button.textContent='복사 완료'}
+    catch{css.select();button.textContent='선택한 CSS를 직접 복사하세요'}
+  }
+  function sample(){
+    title.textContent=$('sample').value
+    title.style.fontSize=$('size').value+'px'
+  }
+  sample()
+  return {sample,reset(){
+    const p=presets[$('mood').value]?.[i]
+    card.querySelector('small').textContent=p?label:'비교 0'+(i+1)
+    family.replaceChildren(new Option('폰트 선택',''))
+    if(p)family.add(new Option(p.map(j=>fonts[j].n).join(' + '),p,false,true))
+    fonts.forEach((f,j)=>{
+      if((!$('category').value||f.c===$('category').value)&&(f.n+' '+f.t).toLowerCase().includes($('query').value.toLowerCase()))
+        family.add(new Option(f.n,j))
+    })
+    select()
+  }}
+})
+for(const id of ['size','sample']) $(id).oninput=()=>cards.forEach(c=>c.sample())
+for(const id of ['query','category','mood']) $(id).oninput=()=>{
+  if(id!=='mood')$('mood').value=''
+  else $('category').value=$('query').value=''
+  cards.forEach(c=>c.reset())
+}
+$('mood').oninput()
+</script></html>

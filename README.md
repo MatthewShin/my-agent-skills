@@ -89,3 +89,8 @@ sh tests/skill-manager-test.sh
 - 비밀키, API key, 토큰, 패스워드, credential을 커밋하지 않는다.
 - 인증이 필요한 보조 스크립트는 실행 환경의 환경 변수나 운영체제의 안전한 credential 저장소를 사용한다.
 - 설치 충돌은 자동으로 해결하지 않는다. 기존 항목을 확인한 뒤 사용자가 직접 정리한다.
+
+## Google Fonts 추천
+
+설치 후 “tomato-google-fonts로 한영 쇼핑몰 제목과 본문 조합을 추천해 줘”처럼 요청한다.
+[활자 견본실](skills/tomato-google-fonts/assets/font-preview.html)을 로컬 브라우저에서 열어 디자인 방향이나 폰트를 선택한다. 실제 서체 표시는 Google Fonts 연결이 필요하다. 복사한 CSS에 [폰트 로딩 설정](skills/tomato-google-fonts/references/implementation.md)을 추가한다.
